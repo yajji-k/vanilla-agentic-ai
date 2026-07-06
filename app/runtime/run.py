@@ -1,12 +1,9 @@
-from app.config.settings import get_settings
 from app.agent import Agent
-
+from app.responses import Response
 
 class AgentRuntime:
     def __init__(self) -> None:
-        self.settings = get_settings()
+        pass
 
-    def run(self, agent: Agent, task: str) -> str:
-        prompt = f"{agent.instructions}\n\nUser: {task}"
-
-        return agent.model.generate(prompt)
+    def run(self, agent: Agent, task: str) -> Response:
+        return agent.run(task)
